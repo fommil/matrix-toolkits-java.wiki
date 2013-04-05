@@ -4,7 +4,7 @@
 
 MTJ uses LAPACK for computing eigen- and singularvalues. LAPACK will only do this for dense or structured sparse matrices, and not for general sparse matrices (such as the compressed row matrices). Its singular value computer only operates on dense matrices, and if eigenvectors or singular vectors are to be computed, they will be stored as the columns in dense matrices.
 
-The power method and its derivatives is a simple way to get portions of the matrix spectrum, and it is easy to implement on top of MTJ. More sophisticated methods are described in the [Eigenvalue Templates](http://www.cs.utk.edu/~dongarra/etemplates) book. Lastly, outside of Java there is the Fortran package [ARPACK]http://www.caam.rice.edu/software/ARPACK) which is a well regarded library for sparse spectral analysis.
+The power method and its derivatives is a simple way to get portions of the matrix spectrum, and it is easy to implement on top of MTJ. More sophisticated methods are described in the [Eigenvalue Templates](http://www.cs.utk.edu/~dongarra/etemplates) book. Lastly, outside of Java there is the Fortran package [ARPACK](http://www.caam.rice.edu/software/ARPACK) which is a well regarded library for sparse spectral analysis.
 
 MTJ supports sparse matrix storage but does not provide solvers for sparse matrices. Have a look at [Sparse Eigensolvers for Java](http://code.google.com/p/sparse-eigensolvers-java/).
 
