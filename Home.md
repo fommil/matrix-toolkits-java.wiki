@@ -1,4 +1,4 @@
-#summary Overview of Matrix Toolkits for Java (MTJ)
+# Summary overview of Matrix Toolkits for Java (MTJ)
 
 MTJ supplies much of the functionality required for matrix computations, roughly including:
 
@@ -41,11 +41,11 @@ MTJ supplies much of the functionality required for matrix computations, roughly
     * Incomplete LU with fill-in using thresholding.
     * Algebraic multigrid by smoothed aggregation.
 
-###Assembling a matrix
+### Assembling a matrix
 
 Using the three methods, set, get and add, the entries of a matrix can easily be set, modified, and retrieved. This works for all matrix formats independently of the underlying storage. All indices are 0-offset (typical for Java and C), and not 1-offset (as in Fortran).
 
-###Structured sparse and dense matrices
+### Structured sparse and dense matrices
 
 The storage layout of all the dense and structured sparse matrices follow the layout of LAPACK, see the [user manual](http://www.netlib.org/lapack/lug//node121.html). The following are some general usage notes.
 
@@ -55,7 +55,7 @@ The matrices which are symmetrical, positive definite cannot enforce this proper
 
 For the band matrices, the number of sub- and super-diagonal bands must be specified when they are constructed, and only entries within the bands can be modified. The rest are implicitly zero.
 
-###Unstructured sparse matrices
+### Unstructured sparse matrices
 
 The format of the unstructured sparse matrices is described in the [Templates](http://www.netlib.org/linalg/html_templates/node89.html) book. MTJ implements the CRS, CCS, CDS and some flexible variants.
 
@@ -63,7 +63,7 @@ When constructing a compressed row or column matrix from scratch, it is necessar
 
 The compressed diagonal storage allocates new diagonals on demand, and pre-allocation is optional. However, the CDS format is only suitable for topologically structured meshes and similar applications.
 
-###Using iterators
+### Using iterators
 
 Iterators allow you to traverse the entries of a matrix by using a for-each loop:
 
@@ -81,7 +81,7 @@ for (MatrixEntry e : A)
 
 The matrix entry has a method to get the current row and column index. Finally, for completeness, vectors also have iterators.
 
-###Using matrix factorizations
+### Using matrix factorizations
 
 The most common use of matrix factorizations is to solve linear systems. Therefore all the dense and structured sparse matrices include a solve method which computes the most suitable factorization, and invert it onto the given right hand side vector or matrix.
 
@@ -89,7 +89,7 @@ For somewhat better performance, you can use a LU or Cholesky decomposition. The
 
 Direct solver or factorizations are not available for the unstructured sparse matrices. For those you can use iterative solvers.
 
-###Using the iterative solvers and preconditioners
+### Using the iterative solvers and preconditioners
 
 Large-scale problems can be difficult to store efficiently in dense or structured sparse matrices, hence it becomes necessary to use an unstructured sparse format. Memory efficient solvers for such matrices are based on the iterative Krylov subspace methods (conjugate gradients, residual minimalization, etc). MTJ includes the most common iterative solvers along with some common preconditioners. Here is a code-fragment on how to use such a solver in conjunction with a preconditioner:
 
@@ -118,12 +118,12 @@ try {
 }
 ```
 
-###Reading and writing matrices
+### Reading and writing matrices
 
 For testing purposes, it is useful to export and import matrices. MTJ supports matrices in [coordinate format](http://math.nist.gov/MatrixMarket/formats.html#coord), and every matrix has a `toString` method which outputs the matrix in the sparse coordinate format. Only the non-zero entries of the matrix are printed, and indices are 1-offset for compatibility.
 
 Some matrix formats can be automatically constructed from a `MatrixVectorReader`. These are: `DenseMatrix`, `CompRowMatrix`, `CompColMatrix`, and `CompDiagMatrix`.
 
-###Using a native BLAS
+### Using a native BLAS
 
 MTJ has the possibility to use a native BLAS instead of JLAPACK. This gives much higher performance on dense matrix operations, sometimes even the theoretical maximum amount of flops. To access the native BLAS, it is necessary to compile the Java Native Interface (JNI) of netlib-java. Note that this should not be done unless profiling shows that the majority of the time is spent performing the matrix algebra.
